@@ -4,127 +4,264 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Theme: "The Tactile Journal" (Stitch design system)
+ * Source: Stitch project 6269064992479222278
+ * Body = Newsreader (serif, italic-friendly). Headlines = Plus Jakarta Sans.
+ * Palette = M3 tokens lifted verbatim from Stitch's exported tailwind config.
+ */
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Fonts */
+  --font-sans: var(--font-newsreader), Georgia, serif;
+  --font-headline: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* M3 colors — lifted verbatim from Stitch screen tailwind config */
+  --color-background: #fcf6ed;
+  --color-foreground: #312e29;
+  --color-surface: #fcf6ed;
+  --color-surface-bright: #fcf6ed;
+  --color-surface-dim: #dad4c8;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f0e6;
+  --color-surface-container: #ede7dd;
+  --color-surface-container-high: #e8e2d7;
+  --color-surface-container-highest: #e2dcd1;
+  --color-surface-variant: #e2dcd1;
+  --color-surface-tint: #9a3f22;
+
+  --color-on-background: #312e29;
+  --color-on-surface: #312e29;
+  --color-on-surface-variant: #5e5b54;
+
+  --color-primary: #9a3f22;
+  --color-primary-container: #fe8b69;
+  --color-primary-fixed: #fe8b69;
+  --color-primary-fixed-dim: #ee7f5d;
+  --color-primary-dim: #8a3418;
+  --color-on-primary: #ffefeb;
+  --color-on-primary-container: #571400;
+  --color-on-primary-fixed: #270500;
+  --color-on-primary-fixed-variant: #661a01;
+
+  --color-secondary: #006b1b;
+  --color-secondary-container: #91f78e;
+  --color-secondary-fixed: #91f78e;
+  --color-secondary-fixed-dim: #83e881;
+  --color-secondary-dim: #005d16;
+  --color-on-secondary: #d1ffc8;
+  --color-on-secondary-container: #005e17;
+  --color-on-secondary-fixed: #00480f;
+  --color-on-secondary-fixed-variant: #00691a;
+
+  --color-tertiary: #7e4e57;
+  --color-tertiary-container: #fdbec9;
+  --color-tertiary-fixed: #fdbec9;
+  --color-tertiary-fixed-dim: #eeb1bc;
+  --color-tertiary-dim: #70424c;
+  --color-on-tertiary: #ffeff0;
+  --color-on-tertiary-container: #653942;
+  --color-on-tertiary-fixed: #4e262f;
+  --color-on-tertiary-fixed-variant: #6f414b;
+
+  --color-error: #b31b25;
+  --color-error-container: #fb5151;
+  --color-error-dim: #9f0519;
+  --color-on-error: #ffefee;
+  --color-on-error-container: #570008;
+
+  --color-outline: #7a766f;
+  --color-outline-variant: #b1ada5;
+
+  --color-inverse-surface: #100e09;
+  --color-inverse-on-surface: #a19c95;
+  --color-inverse-primary: #fe8b69;
+
+  /* Compatibility aliases for shadcn-style names. Duplicated hex literals, not var() refs. */
+  --color-card: #ffffff;
+  --color-card-foreground: #312e29;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #312e29;
+  --color-muted: #ede7dd;
+  --color-muted-foreground: #5e5b54;
+  --color-accent: #fe8b69;
+  --color-accent-foreground: #571400;
+  --color-destructive: #b31b25;
+  --color-border: #b1ada5;
+  --color-input: #e8e2d7;
+  --color-ring: #9a3f22;
+  --color-success: #006b1b;
+  --color-success-foreground: #d1ffc8;
+
+  /* Per-CATEGORY accent colors for the daily check-in form */
+  --color-category-sleep: #7e4e57;
+  --color-category-mental: #9a3f22;
+  --color-category-diet: #2d8659;
+  --color-category-career: #c08a2e;
+  --color-category-general: #5e5b54;
+  --color-category-water: #2f86c0;
+
+  /* Radius — Stitch 4-tier scale */
+  --radius: 1rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
 }
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
+/* Dark mode tokens — warm dark variant. Deferred tuning; set-and-forget for now. */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --color-background: #1a1612;
+  --color-foreground: #e7e2d9;
+  --color-surface: #1a1612;
+  --color-surface-container-lowest: #120f0b;
+  --color-surface-container-low: #221d17;
+  --color-surface-container: #2a241d;
+  --color-surface-container-high: #322b23;
+  --color-surface-container-highest: #3a3229;
+  --color-on-surface: #e7e2d9;
+  --color-on-surface-variant: #a8a298;
+  --color-primary: #fe8b69;
+  --color-on-primary: #571400;
+  --color-primary-container: #9a3f22;
+  --color-border: #3a3229;
+  --color-outline-variant: #5e5b54;
+  --color-card: #221d17;
+  --color-card-foreground: #e7e2d9;
+  --color-muted: #2a241d;
+  --color-muted-foreground: #a8a298;
+}
+
+/* Custom utilities referenced by Stitch markup.
+   Tailwind v4 @utility directive — supports hover:/focus:/dark: variants. */
+
+@utility font-headline {
+  font-family: var(--font-headline);
+}
+
+@utility font-body {
+  font-family: var(--font-body);
+}
+
+@utility bg-sunset-gradient {
+  background-image: linear-gradient(45deg, var(--color-primary), var(--color-primary-container));
+}
+
+@utility glass-nav {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+@utility shadow-sunset {
+  box-shadow: 0px 12px 32px rgba(49, 46, 41, 0.06);
+}
+
+@utility shadow-sunset-sm {
+  box-shadow: 0px 8px 24px rgba(49, 46, 41, 0.04);
+}
+
+@utility shadow-sunset-xs {
+  box-shadow: 0px 12px 32px rgba(49, 46, 41, 0.03);
+}
+
+/* L-shaped accent border: runs along the bottom and up the left side,
+   with the left border tapering to nothing at the top-left corner so the
+   top-left stays clean. Achieved via an inset pseudo-element that carries
+   its own real CSS border-left + border-bottom with inherited border-radius —
+   the borders curve naturally around the bottom corners, and the left border
+   fades out at the top-left because there's no border-top to connect to. */
+/* Bottom accent — plain border-bottom so nothing covers the card content
+   and mobile hit-testing stays unambiguous. Color from `--l-color`. */
+@utility l-accent {
+  border-bottom: 4px solid var(--l-color, transparent);
+}
+
+/* Native range input styled to match the check-in palette.
+   Track fill driven by `--checkin-range-fill` (percentage), color by
+   `--card-accent` inherited from the CategorySection. */
+.checkin-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background:
+    linear-gradient(
+      to right,
+      var(--card-accent) 0%,
+      var(--card-accent) var(--checkin-range-fill, 0%),
+      var(--color-surface-container-highest) var(--checkin-range-fill, 0%),
+      var(--color-surface-container-highest) 100%
+    );
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.checkin-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--card-accent);
+  box-shadow: 0 2px 6px rgba(49, 46, 41, 0.15);
+  cursor: grab;
+}
+
+.checkin-range::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.checkin-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--card-accent);
+  box-shadow: 0 2px 6px rgba(49, 46, 41, 0.15);
+  cursor: grab;
+}
+
+.checkin-range::-moz-range-thumb:active {
+  cursor: grabbing;
+}
+
+.checkin-range:focus {
+  outline: none;
+}
+
+.checkin-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 2px 6px rgba(49, 46, 41, 0.15),
+    0 0 0 4px color-mix(in oklch, var(--card-accent) 30%, transparent);
+}
+
+.checkin-range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 2px 6px rgba(49, 46, 41, 0.15),
+    0 0 0 4px color-mix(in oklch, var(--card-accent) 30%, transparent);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
-    @apply font-sans;
+    font-family: var(--font-body);
+  }
+  body {
+    @apply bg-surface text-on-surface;
+    font-family: var(--font-body);
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   }
 }
